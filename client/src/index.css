@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+/* ─── Design tokens ──────────────────────────────────────────────────────── */
+:root {
+  --bg-base:    #0a0a1a;
+  --bg-surface: #0e0e1c;
+  --bg-card:    #12121e;
+  --bg-raised:  #1a1a2e;
+  --border:     #2d2d44;
+  --border-dim: rgba(45, 45, 68, 0.4);
+  --text-1:     #e2e8f0;
+  --text-2:     #94a3b8;
+  --text-3:     #475569;
+  --accent:     #6366f1;
+}
+
+/* ─── Reset ──────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  background: var(--bg-base);
+  color: var(--text-1);
+  -webkit-font-smoothing: antialiased;
+  font-size: 13px;
+}
+
+button, input, select { outline: none; }
+
+/* ─── Scrollbars ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar              { width: 4px; height: 4px; }
+::-webkit-scrollbar-track        { background: transparent; }
+::-webkit-scrollbar-thumb        { background: var(--border); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover  { background: #3d3d5a; }
+
+.custom-scrollbar::-webkit-scrollbar       { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+/* ─── Toasts ─────────────────────────────────────────────────────────────── */
+.toast-custom {
+  border-radius: 10px !important;
+  font-size: 12px !important;
+  background: var(--bg-card) !important;
+  color: var(--text-1) !important;
+  border: 1px solid var(--border) !important;
+}
+
+/* ─── Range slider ───────────────────────────────────────────────────────── */
+input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; }
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 3px;
+  background: var(--bg-raised);
+  border-radius: 99px;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: -4.5px;
+  cursor: pointer;
+  box-shadow: 0 0 6px rgba(99,102,241,0.45);
+  transition: transform 0.1s;
+}
+input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+input[type="range"]:disabled { opacity: 0.4; }
+
+/* ─── Animations ─────────────────────────────────────────────────────────── */
+@keyframes pathGlow {
+  0%, 100% { box-shadow: 0 0 4px rgba(250,204,21,0.35); }
+  50%       { box-shadow: 0 0 12px rgba(250,204,21,0.75); }
+}
+.cell-path { animation: pathGlow 1.5s ease-in-out infinite; }
+
+@keyframes workflowGlow {
+  0%, 100% { box-shadow: 0 0 6px rgba(99,102,241,0.12); }
+  50%       { box-shadow: 0 0 18px rgba(99,102,241,0.42); }
+}
+.workflow-active-glow { animation: workflowGlow 2s ease-in-out infinite; }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+.animate-pulse-dot { animation: pulse-dot 1.5s ease-in-out infinite; }
+
+/* ─── Pseudocode block ───────────────────────────────────────────────────── */
+.pseudo-block {
+  background: var(--bg-base);
+  border: 1px solid var(--border-dim);
+  border-radius: 8px;
+  padding: 8px;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 10.5px;
+}
+
+/* ─── Mobile / responsive ────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  /* Panel becomes a bottom drawer */
+  .side-panel-wrap {
+    position: fixed;
+    inset: auto 0 0 0;
+    height: 260px;
+    width: 100% !important;
+    border-left: none !important;
+    border-top: 1px solid var(--border);
+    z-index: 30;
+  }
+}
+
+/* ─── Focus visible (accessibility) ─────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
